@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Digit Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Digit Recognition System</h1>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="image" required>
+
+        <button type="submit">Predict Digit</button>
+
+    </form>
+
+    {% if prediction is defined %}
+        <div class="result">
+            Predicted Digit: {{ prediction }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
